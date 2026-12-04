@@ -18,6 +18,8 @@ ENTRY = (
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 240:
+        raise ValueError(f"entry is {len(ENTRY)} characters; the gate needs 1-240")
     output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     directory = os.path.dirname(output)
     if directory:
